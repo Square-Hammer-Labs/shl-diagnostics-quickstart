@@ -9,9 +9,6 @@ The service never touches your robot, and it never runs your code. It reads tele
 - **OpenAPI document:** https://docs.squarehammerlabs.com/openapi.json
 - **To get an endpoint and a token:** bradford@squarehammerlabs.com
 
-> The links above go live when the documentation site is published. Until then, use the OpenAPI
-> document that we send you with your token.
-
 ---
 
 ## 1. Terms
@@ -513,6 +510,10 @@ SHL_URL=... SHL_TOKEN=... ./try-it.sh
 ```
 
 The script checks the service, sends the minimal example, shows you a 422, and reports an outcome.
+
+The script stops with exit code 1 when a step fails, and it prints the HTTP status and the answer
+from the service. If the service has no LLM key, step 3 stops with HTTP 503. Send your own key in
+`vlm_model`, or ask us to check the service.
 
 ## Questions
 
