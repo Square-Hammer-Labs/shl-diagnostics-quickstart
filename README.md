@@ -9,9 +9,6 @@ The service never touches your robot, and it never runs your code. It reads tele
 - **OpenAPI document:** https://docs.squarehammerlabs.com/openapi.json
 - **To get an endpoint and a token:** bradford@squarehammerlabs.com
 
-> The links above go live when the documentation site is published. Until then, use the OpenAPI
-> document that we send you with your token.
-
 ---
 
 ## 1. Terms
@@ -445,7 +442,7 @@ python ros2_bag_to_record.py <bag_dir> --task my_task --robot-model ur10e -o rec
 | your gripper topic | Float64 or GripperCommand | `grip_cmd` |
 | a tool pose topic | PoseStamped | `tool_xyz` |
 | a perception topic | PoseStamped | `oracle.object_xyz` |
-| a camera topic | CompressedImage | frames for `POST /v1.1/diagnose` |
+| a camera topic | CompressedImage | frames for `POST /v1/diagnose` |
 
 `/joint_states` alone buys the CORE tier: the kinematics and planning signals. Each other topic
 adds its channel; a topic you do not have is left out, and the service says which signals that
@@ -483,7 +480,7 @@ oracle and a simulator oracle identically.
 **When you cannot fill it**, the goal comes back `achieved: null` with a reading that says the
 quantity was never measured, not `false`. The diagnosis still runs on everything else.
 
-**With a camera and nothing else**, use `POST /v1.1/diagnose`. It accepts the same body plus
+**With a camera and nothing else**, use `POST /v1/diagnose`. It accepts the same body plus
 `frames`, up to 8 camera images from the run, and `verification: {"mode": "vlm"}`. A model then
 grades the goals that the telemetry could not grade, from your frames. Each goal in the response
 names what decided it in `graded_by`: `telemetry` or `vlm`. A model verdict never replaces a
@@ -513,6 +510,10 @@ SHL_URL=... SHL_TOKEN=... ./try-it.sh
 ```
 
 The script checks the service, sends the minimal example, shows you a 422, and reports an outcome.
+
+The script stops with exit code 1 when a step fails, and it prints the HTTP status and the answer
+from the service. If the service has no LLM key, step 3 stops with HTTP 503. Send your own key in
+`vlm_model`, or ask us to check the service.
 
 ## Questions
 
