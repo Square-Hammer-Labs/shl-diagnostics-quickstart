@@ -191,13 +191,7 @@ that the service accepts.** Send the ones that your robot produces and leave out
 Every field is optional, including `meta`. The service does not need a fixed set: it calculates the
 signals that your data supports and reports the rest as `null`.
 
-Three worked examples, ready to download:
-
-| file | what it is |
-|---|---|
-| [`record.min.json`](https://docs.squarehammerlabs.com/examples/record.min.json) | The least that still gives a diagnosis. 12 steps, CORE tier only. |
-| [`record.full.json`](https://docs.squarehammerlabs.com/examples/record.full.json) | A real 645-step failure: a payload that lifts, then slips. All tiers. |
-| [`bundle.example.json`](https://docs.squarehammerlabs.com/examples/bundle.example.json) | The feature set that the service calculated from that record. Read it to see what the service gets from what you send. |
+A worked example, ready to download: [`record.min.json`](https://docs.squarehammerlabs.com/examples/record.min.json). It is the least that still gives a diagnosis: 12 steps, CORE tier only.
 
 ### What each channel costs you
 
